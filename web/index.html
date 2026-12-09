@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>云哨 · 实时空域态势</title><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/style.css"></head>
+<body><header class="mast"><div class="wrap mast-in"><a class="brand" href="/" aria-label="云哨首页"><img src="/favicon.svg" alt=""><b>云哨</b><span>AIRSPACE WATCH</span></a><nav><a class="nav-active" href="/">监视工作台</a><a href="/guide.html">使用说明</a></nav><span class="clock"><i data-icon="clock"></i><time id="clock">--:--:--</time> <small>UTC+8</small></span></div></header>
+<main class="wrap"><div class="intro"><div><h1>实时空域态势</h1><p>试飞航空器位置共享与水平接近监视</p></div><div class="commands"><button id="local" class="secondary"><i data-icon="plug"></i>本地接口</button><button id="play" class="primary"><i data-icon="play"></i><span>开始回放</span></button></div></div>
+<div id="message" role="status" hidden></div>
+<section class="stats" aria-label="接收状态">
+<div class="metric"><div class="stat-label"><i data-icon="signal"></i>当前数据源</div><strong id="source">连接中</strong><small id="streamState">正在获取服务状态</small></div>
+<div class="metric"><div class="stat-label"><i data-icon="drone"></i>有效航空器</div><strong><span id="validCount">—</span><em>架</em></strong><small id="totalTracks">等待接收定位</small></div>
+<div class="metric"><div class="stat-label"><i data-icon="bell"></i>当前接近提醒</div><strong><span id="alertCount">—</span><em>条</em></strong><small>水平距离 &lt; 100 m</small></div>
+<div class="metric"><div class="stat-label"><i data-icon="clock"></i>最近收包时间</div><strong id="lastPacket" class="digits">--:--:--</strong><small id="packetDate">后台实际接收时间</small></div>
+</section>
+<div class="layout"><section class="panel map-panel"><div class="panel-head"><h2><i data-icon="map"></i>态势地图</h2><span class="map-coord">WGS-84</span></div>
+<div class="map" id="map" tabindex="0" aria-label="态势地图，使用方向键平移，加减键缩放"><canvas id="base" aria-hidden="true"></canvas><div id="markers"></div>
+<div class="map-place"><i data-icon="layers"></i><span id="mapTitle">太仓 · 离线底图</span></div>
+<div class="map-tools"><button id="zoomIn" aria-label="放大地图" title="放大">+</button><button id="zoomOut" aria-label="缩小地图" title="缩小">−</button><button id="fit" aria-label="显示全部飞机" title="显示全部飞机"><i data-icon="fit"></i></button></div>
+<div class="map-north">N<span>▲</span></div><div class="scale"><span id="scaleLabel">100 m</span><i id="scaleBar"></i></div><a class="attribution" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">© OpenStreetMap 贡献者</a></div>
+<div class="legend"><span><b class="dot self"></b>本机</span><span><b class="dot other"></b>附近飞机</span><span><b class="dot stale"></b>位置过期</span><span class="radius">虚线圈 · 本机 100 m</span></div></section>
+<aside><section class="panel"><div class="panel-head"><h2><i data-icon="drone"></i>航空器列表</h2><span class="qty" id="fleetCount">0 架</span></div>
+<div class="self-select"><label for="own">本会话本机</label><select id="own"><option value="">选择航空器</option></select></div><div id="fleet"></div></section>
+<section class="panel alerts"><div class="panel-head"><h2><i data-icon="bell"></i>接近提醒</h2><small>仅水平距离</small></div><div id="alerts" role="status"></div></section></aside></div>
+<details id="debug" class="panel debug"><summary><span><i data-icon="terminal"></i><b>接口调试</b><small id="logCount">0 条报文</small></span><span class="expand">展开记录</span></summary><div id="records"></div></details>
+<footer><span>云哨 · 试飞态势原型</span><span id="connection" role="status">正在连接服务端</span></footer>
+</main>
+<dialog id="confirm"><h2 id="dialogTitle">切换输入</h2><p>这会清空本轮航迹、提醒和报文记录，并同步到所有连接的浏览器。</p><div class="commands"><button id="cancel" class="secondary">取消</button><button id="proceed" class="primary">确认切换</button></div></dialog>
+<script type="module" src="/app.js"></script></body></html>

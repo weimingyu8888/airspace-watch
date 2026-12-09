@@ -1,0 +1,14 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>使用说明 · 云哨</title><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/style.css"></head><body>
+<header class="mast"><div class="wrap mast-in"><a class="brand" href="/"><img src="/favicon.svg" alt=""><b>云哨</b><span>AIRSPACE WATCH</span></a><nav><a href="/">监视工作台</a><a class="nav-active" href="/guide.html">使用说明</a></nav></div></header>
+<main class="guide wrap"><h1>使用说明</h1><p>第一次演示约需 20 秒。打开监视工作台，点击「开始回放」，即可用两架模拟飞机走完一次接近、分离和停更过程。</p>
+<section><h2>回放时看什么</h2><table><thead><tr><th>回放时点</th><th>画面变化</th></tr></thead><tbody>
+<tr><td>0 秒</td><td>本会话以 DEMO-A 为本机。地图出现两架飞机，初始水平距离约 284 m。</td></tr>
+<tr><td>2 秒</td><td>A、B 的位置更新。距离约 76 m，「接近提醒」显示双方编号和距离。</td></tr>
+<tr><td>4 秒</td><td>B 远离至约 275 m，提醒解除。</td></tr>
+<tr><td>5–7 秒</td><td>展开「接口调试」，依次收到迟到、未知坐标、重复三条记录，地图保留两架飞机各自最近有效的位置。</td></tr>
+<tr><td>17 / 19 秒</td><td>A、B 依次过期。保留最后点位并灰显，有效航空器数降至 0。</td></tr></tbody></table>
+<p>顶部时钟随回放推进。最近收包时间取自后台实际时钟。「重新回放」会从第 0 秒开始，并清空所有连接页面的本轮数据。</p></section>
+<section><h2>切换本机与查看位置</h2><p>在「本会话本机」下拉框选择自己的编号。另一名飞手可以在独立浏览器中选择 B，刷新后仍保留该会话的选择。明确标为未绑定的目标可查看位置，需经核实才能设为本机。</p><p>点击飞机卡片右侧的定位按钮可将地图移到该机。点击地图标记可展开卡片。卡片显示经度、纬度、高度基准、定位时间和更新年龄，展开可看实际接收时间、机型、数据来源与绑定状态。</p><p>拖动地图平移，使用加减按钮缩放，四角按钮显示全部飞机。选中地图后也可用方向键和加减键操作。演示区域地图随项目提供，超出覆盖时仍可核对坐标与距离。</p></section>
+<section><h2>理解提醒和停更</h2><p>本机和目标的定位都有效、水平距离严格小于 100 m 时出现提醒。多个目标按距离由近到远排列。分离至 100 m 或更远、定位过期或切换本机时解除相应提醒。高度未知时仍可查看水平距离。</p><p>定位年龄达到 15 秒即过期；重复、迟到和无效报文只刷新收包状态。浏览器与后台断连时会冻结最后画面并自动重连。上述阈值用于本轮演示，正式运行规则由课题组确定。</p></section>
+<section><h2>接入本地报文</h2><p>在工作台点击「本地接口」并确认。打开项目目录的终端，执行 <code>npm run send</code>。两条请求间隔约 2 秒，LOCAL-01 会在地图上移动一次。展开「接口调试」可查看定位字段及处理原因。</p><p>数据入口为 <code>POST /api/positions</code>，读取状态为 <code>GET /api/aircraft</code>。Windows 启动、手机访问、请求格式、错误码与设备适配步骤见项目根目录的 README.md。</p></section>
+<a class="primary" href="/">返回监视工作台</a></main></body></html>
