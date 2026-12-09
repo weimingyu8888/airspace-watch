@@ -1,0 +1,109 @@
+{
+  "startLocal": "2026-12-09T10:00:00+08:00",
+  "events": [
+    {
+      "offsetSec": 0,
+      "payload": {
+        "upicMsn": "DEMO-A",
+        "uasModel": "模拟四旋翼",
+        "timeStamp": "20261209100000",
+        "coordinate": 1,
+        "uavLonLat": "1211000000|315000000",
+        "height": 300,
+        "bindingStatus": "bound",
+        "source": "演示发生器"
+      }
+    },
+    {
+      "offsetSec": 0,
+      "payload": {
+        "upicMsn": "DEMO-B",
+        "uasModel": "模拟四旋翼",
+        "timeStamp": "20261209100000",
+        "coordinate": 1,
+        "uavLonLat": "1211029950|315000000",
+        "height": 350,
+        "bindingStatus": "bound",
+        "source": "演示发生器"
+      }
+    },
+    {
+      "offsetSec": 2,
+      "payload": {
+        "upicMsn": "DEMO-A",
+        "uasModel": "模拟四旋翼",
+        "timeStamp": "20261209100002",
+        "coordinate": 1,
+        "uavLonLat": "1211002500|315000000",
+        "height": 300,
+        "bindingStatus": "bound",
+        "source": "演示发生器"
+      }
+    },
+    {
+      "offsetSec": 2,
+      "payload": {
+        "upicMsn": "DEMO-B",
+        "uasModel": "模拟四旋翼",
+        "timeStamp": "20261209100002",
+        "coordinate": 1,
+        "uavLonLat": "1211010500|315000000",
+        "height": 350,
+        "bindingStatus": "bound",
+        "source": "演示发生器"
+      }
+    },
+    {
+      "offsetSec": 4,
+      "payload": {
+        "upicMsn": "DEMO-B",
+        "uasModel": "模拟四旋翼",
+        "timeStamp": "20261209100004",
+        "coordinate": 1,
+        "uavLonLat": "1211031500|315000000",
+        "height": 350,
+        "bindingStatus": "bound",
+        "source": "演示发生器"
+      }
+    },
+    {
+      "offsetSec": 5,
+      "payload": {
+        "upicMsn": "DEMO-B",
+        "uasModel": "模拟四旋翼",
+        "timeStamp": "20261209100001",
+        "coordinate": 1,
+        "uavLonLat": "1211020000|315000000",
+        "height": 350,
+        "bindingStatus": "bound",
+        "source": "演示发生器"
+      }
+    },
+    {
+      "offsetSec": 6,
+      "payload": {
+        "upicMsn": "DEMO-A",
+        "uasModel": "模拟四旋翼",
+        "timeStamp": "20261209100006",
+        "coordinate": 1,
+        "uavLonLat": "-10000000|-10000000",
+        "height": 300,
+        "bindingStatus": "bound",
+        "source": "演示发生器"
+      }
+    },
+    {
+      "offsetSec": 7,
+      "payload": {
+        "upicMsn": "DEMO-B",
+        "uasModel": "模拟四旋翼",
+        "timeStamp": "20261209100004",
+        "coordinate": 1,
+        "uavLonLat": "1211031500|315000000",
+        "height": 350,
+        "bindingStatus": "bound",
+        "source": "演示发生器"
+      }
+    }
+  ]
+}
