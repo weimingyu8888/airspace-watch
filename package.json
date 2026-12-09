@@ -1,0 +1,9 @@
+{
+  "name": "airspace-watch",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "试飞空域位置共享与水平接近提醒原型",
+  "engines": { "node": ">=22" },
+  "scripts": { "start": "node server.js", "test": "node --test tests/*.test.js", "send": "node examples/send.js" }
+}
